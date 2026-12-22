@@ -15,6 +15,7 @@ class MenuLeitura {
     this.menu = document.createElement("div");
     this.menu.innerHTML = `
             <button type="button" data-acao="ouvir">Ouvir</button>
+            <button type="button" data-acao="simplificar">Em outras palavras</button>
             <button type="button" data-acao="cancelar">Cancelar</button>
             <button type="button" data-acao="fechar">Fechar</button>
         `;
@@ -30,6 +31,7 @@ class MenuLeitura {
 
     const acao = botao.dataset.acao;
     if (acao === "ouvir") this.ouvir();
+    if (acao === "simplificar") this.simplificar();
     if (acao === "cancelar") this.cancel();
     if (acao === "fechar") this.fechar();
   }
@@ -69,6 +71,25 @@ class MenuLeitura {
       this.menu = null;
     }
     this.textoAtual = "";
+  }
+
+  simplificar() {
+    if (!this.textoAtual?.trim()) return;
+
+    const texto = this.textoAtual;
+
+    chrome.storage.local.set({
+      leituraFacilEstado: {
+        texto,
+        simplificado: "",
+        status: "Simplificando...",
+      },
+    });
+
+    chrome.runtime.sendMessage({
+      acao: "simplificarTexto",
+      texto,
+    });
   }
 
   atualizarBotoes() {

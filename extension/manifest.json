@@ -4,15 +4,8 @@
   "version": "0.1.0",
   "manifest_version": 3,
   "options_page": "options/options.html",
-  "permissions": [
-    "storage",
-    "sidePanel",
-    "activeTab"
-  ],
-  "host_permissions": [
-    "http://localhost:8000/*",
-    "http://127.0.0.1:8000/*"
-  ],
+  "permissions": ["storage", "sidePanel", "activeTab"],
+  "host_permissions": ["http://localhost:8000/*", "http://127.0.0.1:8000/*"],
 
   "background": {
     "service_worker": "background/service-worker.js"
@@ -23,15 +16,10 @@
   },
   "content_scripts": [
     {
-    "matches": [
-        "<all_urls>"
-    ],
-    "js": [
-        "content/selection-menu.js"
-    ],
-    
-    "css": [
-        "content/selection-menu.css"
-    ]}
+      "matches": ["<all_urls>"],
+      "js": ["content/selection-menu.js"],
+
+      "css": ["content/selection-menu.css"]
+    }
   ]
 }
