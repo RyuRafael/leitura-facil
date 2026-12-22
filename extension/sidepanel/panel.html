@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Leitura Fácil</title>
+    <style>
+      body {
+        margin: 0;
+        padding: 16px;
+        font-family:
+          system-ui,
+          -apple-system,
+          sans-serif;
+        color: #1f2937;
+        background: #ffffff;
+      }
+
+      .bloco {
+        margin-bottom: 16px;
+      }
+
+      .titulo {
+        font-size: 12px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+        color: #4b5563;
+        margin-bottom: 6px;
+      }
+
+      .caixa-texto {
+        min-height: 96px;
+        padding: 12px;
+        border: 1px solid #d1d5db;
+        border-radius: 8px;
+        background: #f9fafb;
+        white-space: pre-wrap;
+        line-height: 1.5;
+      }
+
+      .caixa-simplificada {
+        background: #eff6ff;
+        border-color: #bfdbfe;
+      }
+
+      .status {
+        font-size: 13px;
+        color: #6b7280;
+        margin-bottom: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="status" class="status">
+      Selecione um texto na página para começar.
+    </div>
+
+    <section class="bloco">
+      <div class="titulo">Texto selecionado</div>
+      <div id="texto-selecionado" class="caixa-texto">
+        Nenhum texto selecionado ainda.
+      </div>
+    </section>
+
+    <section class="bloco">
+      <div class="titulo">Em outras palavras</div>
+      <div id="texto-simplificado" class="caixa-texto caixa-simplificada">
+        O texto simplificado aparecerá aqui.
+      </div>
+    </section>
+
+    <script src="panel.js"></script>
+  </body>
+</html>
