@@ -13,6 +13,7 @@ class MenuLeitura {
     this.textoAtual = texto; // receber novo texto
 
     this.menu = document.createElement("div");
+    this.menu.className = "leitura-facil-menu";
     this.menu.innerHTML = `
             <button type="button" data-acao="ouvir">Ouvir</button>
             <button type="button" data-acao="simplificar">Em outras palavras</button>
