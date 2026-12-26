@@ -76,21 +76,40 @@ class MenuLeitura {
 
   simplificar() {
     if (!this.textoAtual?.trim()) return;
-
     const texto = this.textoAtual;
 
-    chrome.storage.local.set({
-      leituraFacilEstado: {
-        texto,
-        simplificado: "",
-        status: "Simplificando...",
-      },
+    chrome.storage.local.get(["leituraFacilEstado"], (res) => {
+      const atual = res.leituraFacilEstado || {};
+      chrome.storage.local.set({
+        leituraFacilEstado: {
+          ...atual,
+          texto,
+          simplificado: "",
+          status: "Simplificando...",
+        },
+      });
     });
 
-    chrome.runtime.sendMessage({
-      acao: "simplificarTexto",
-      texto,
+    chrome.runtime.sendMessage({ acao: "simplificarTexto", texto });
+  }
+
+  traduzir() {
+    if (!this.textoAtual?.trim()) return;
+    const texto = this.textoAtual;
+
+    chrome.storage.local.get(["leituraFacilEstado"], (res) => {
+      const atual = res.leituraFacilEstado || {};
+      chrome.storage.local.set({
+        leituraFacilEstado: {
+          ...atual,
+          texto,
+          traduzido: "",
+          status: "Traduzindo...",
+        },
+      });
     });
+
+    chrome.runtime.sendMessage({ acao: "traduzirTexto", texto });
   }
 
   atualizarBotoes() {
@@ -121,6 +140,16 @@ function selecionarTexto(e) {
       menuLeitura.fechar();
       return;
     }
+
+    chrome.storage.local.set({
+      leituraFacilEstado: {
+        texto,
+        simplificado: "",
+        traduzido: "",
+        idiomaTraducao: "en-US",
+        status: "Texto selecionado.",
+      },
+    });
 
     const range = selecao.rangeCount > 0 ? selecao.getRangeAt(0) : null; // pega o primeiro range(texto) selecionado
     const rect = range ? range.getBoundingClientRect() : null;
